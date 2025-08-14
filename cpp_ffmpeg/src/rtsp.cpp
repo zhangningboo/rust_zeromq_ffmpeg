@@ -13,6 +13,8 @@ RTSP::RTSP(std::string rtsp_url) {
 
     // 2. 打开RTSP流
     AVDictionary* options = nullptr;
+    av_dict_set(&options, "output_format", "101", 0);
+    av_dict_set(&options, "rtsp_flags", "prefer_tcp", 0);
     av_dict_set(&options, "rtsp_transport", "tcp", 0); // TCP模式更稳定
     av_dict_set(&options, "stimeout", "2000000", 0);   // 超时时间 2秒（微秒）
 
@@ -41,7 +43,8 @@ RTSP::RTSP(std::string rtsp_url) {
 
     // 5. 查找解码器
     codecpar = fmt_ctx->streams[video_stream_index]->codecpar;
-    codec = avcodec_find_decoder(codecpar->codec_id); // 改成 const AVCodec*
+    // codec = avcodec_find_decoder(codecpar->codec_id); // 改成 const AVCodec*
+    codec = avcodec_find_decoder_by_name("h264_bm");
     if (!codec) {
         logger->error("找不到解码器，需要的解码器");
         return;

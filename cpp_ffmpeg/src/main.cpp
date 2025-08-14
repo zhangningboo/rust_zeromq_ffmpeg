@@ -8,18 +8,20 @@ extern "C" {
 #include <iostream>
 #include <cstring> // memcpy
 #include <cstdlib>
+#include <thread>
+#include <chrono>
 
 #include "spdlog/spdlog.h"
 #include "rtsp.hpp"
 
 int main() {
-    const char* rtsp_url = "rtsp://admin:ChinaSafety516@192.168.222.63:554/h265/ch1/main/av_stream";
-    RTSP rtsp = RTSP("rtsp://admin:ChinaSafety516@192.168.222.63:554/h264/ch1/main/av_stream");
+    const char* rtsp_url = "rtsp://admin:ChinaSafety516@192.168.222.63:554/h264/ch1/main/av_stream";
+    RTSP rtsp = RTSP(rtsp_url);
     int cnt = 0;
     while (true) {
         rtsp.get_frame();
         cnt++;
+        // std::this_thread::sleep_for(std::chrono::seconds(1));  // 抽帧间隔
     }
-
     return 0;
 }
